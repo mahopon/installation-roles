@@ -1,0 +1,15 @@
+---
+- name: Include tasks
+  block:
+    - name: Include service user
+      ansible.builtin.include_tasks:
+        file: ./user.yml
+    - name: Include creating folders
+      ansible.builtin.include_tasks:
+        file: ./folders.yml
+    - name: Include install
+      ansible.builtin.include_tasks:
+        file: ./install.yml
+    - name: Include service
+      ansible.builtin.include_tasks:
+        file: ./service.yml

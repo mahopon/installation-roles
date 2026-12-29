@@ -1,0 +1,33 @@
+---
+- name: Create extraction directory
+  ansible.builtin.file:
+    path: "{{ default_location }}/prometheus"
+    state: directory
+    mode: "0755"
+
+- name: Download Prometheus
+  ansible.builtin.get_url:
+    url: "{{ prometheus_binary_url }}"
+    dest: "{{ default_location }}"
+    mode: "0644"
+  register: result
+
+- name: Extract Prometheus
+  ansible.builtin.unarchive:
+    src: "{{ result.dest }}"
+    dest: "{{ default_location }}/prometheus"
+    remote_src: true
+    extra_opts:
+      - "--strip-components=1"
+
+- name: Install Prometheus binaries
+  ansible.builtin.copy:
+    src: "{{ default_location }}/prometheus/{{ item }}"
+    dest: "/usr/local/bin/{{ item }}"
+    remote_src: true
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - prometheus
+    - promtool

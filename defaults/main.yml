@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for installations
+
+default_location: ~/tmp
+
+install_prometheus: false
+prometheus_binary_url: "https://github.com/prometheus/prometheus/releases/download/v3.13.7/prometheus-3.13.7.linux-amd64.tar.gz"

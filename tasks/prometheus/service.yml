@@ -1,0 +1,17 @@
+---
+- name: Create systemd configuration
+  changed_when: false
+  ansible.builtin.copy:
+    remote_src: false
+    src: "files/prometheus.service"
+    dest: "/etc/systemd/system/prometheus.service"
+    owner: "root"
+    group: "root"
+    mode: "0700"
+
+- name: Enable prometheus
+  ansible.builtin.systemd:
+    name: prometheus
+    state: started
+    enabled: true
+    daemon-reload: true

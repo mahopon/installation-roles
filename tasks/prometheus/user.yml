@@ -1,0 +1,8 @@
+---
+- name: Create user if not exist
+  ansible.builtin.user:
+    name: prometheus
+    shell: "/usr/sbin/nologin"
+    state: present
+    password_lock: true
+    create_home: false

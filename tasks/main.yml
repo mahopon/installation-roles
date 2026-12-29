@@ -1,0 +1,14 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for installations
+
+- name: Ensure tmp folder exists
+  ansible.builtin.file:
+    path: "{{ default_location }}"
+    state: directory
+    mode: '0700'
+
+- name: Include prometheus
+  ansible.builtin.include_tasks:
+    file: ./prometheus/main.yml
+  when: install_prometheus
