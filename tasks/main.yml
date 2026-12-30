@@ -17,3 +17,8 @@
   ansible.builtin.include_tasks:
     file: ./otel-collector/main.yml
   when: install_otel_collector
+
+- name: Include Node Exporter
+  ansible.builtin.include_tasks:
+    file: ./node-exporter/main.yml
+  when: install_node_exporter | bool

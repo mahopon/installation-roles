@@ -1,0 +1,14 @@
+---
+- name: Create Node Exporter group
+  ansible.builtin.group:
+    name: node-exporter
+    system: true
+
+- name: Create Node Exporter user
+  ansible.builtin.user:
+    name: node-exporter
+    group: node-exporter
+    system: true
+    shell: /usr/sbin/nologin
+    password_lock: true
+    create_home: false

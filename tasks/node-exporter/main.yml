@@ -1,0 +1,13 @@
+---
+- name: Include Node Exporter service user
+  ansible.builtin.include_tasks:
+    file: ./user.yml
+
+- name: Include Node Exporter installation
+  ansible.builtin.include_tasks:
+    file: ./install.yml
+  when: not ansible_check_mode
+
+- name: Include Node Exporter service
+  ansible.builtin.include_tasks:
+    file: ./service.yml
