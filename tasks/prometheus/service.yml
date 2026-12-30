@@ -1,4 +1,14 @@
 ---
+- name: Install Prometheus configuration
+  ansible.builtin.copy:
+    src: prometheus/prometheus.yml
+    dest: /etc/prometheus/prometheus.yml
+    owner: root
+    group: prometheus
+    mode: '0640'
+    validate: /usr/local/bin/promtool check config --syntax-only %s
+  notify: Restart Prometheus
+
 - name: Create systemd configuration
   changed_when: false
   ansible.builtin.copy:
