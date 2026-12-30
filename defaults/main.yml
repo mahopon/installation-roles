@@ -8,7 +8,7 @@ install_prometheus: false
 prometheus_binary_url: "https://github.com/prometheus/prometheus/releases/download/v3.13.7/prometheus-3.13.7.linux-amd64.tar.gz"
 
 install_otel_collector: false
-otel_colletor_app: false
+otel_collector_app: false
 #otel_collector_gateway_url
 otel_collector_version: "0.167.0"
 otel_collector_arch: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64'}[ansible_facts['architecture']] }}"

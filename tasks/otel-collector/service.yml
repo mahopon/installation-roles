@@ -8,7 +8,7 @@
     mode: '0640'
     validate: /usr/local/bin/otelcol validate --config=%s
   notify: Restart OpenTelemetry Collector
-  when: not otel_colletor_app | bool
+  when: not otel_collector_app | bool
 
 - name: Install OpenTelemetry application Collector configuration
   ansible.builtin.template:
@@ -19,7 +19,7 @@
     mode: '0640'
     validate: /usr/local/bin/otelcol validate --config=%s
   notify: Restart OpenTelemetry Collector
-  when: otel_colletor_app | bool
+  when: otel_collector_app | bool
 
 - name: Install OpenTelemetry Collector systemd unit
   ansible.builtin.copy:
