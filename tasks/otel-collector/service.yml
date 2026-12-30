@@ -27,7 +27,7 @@
     dest: /etc/systemd/system/otel-collector.service
     owner: root
     group: root
-    mode: '0644'
+    mode: '0640'
   notify: Restart OpenTelemetry Collector
 
 - name: Enable and start OpenTelemetry Collector
