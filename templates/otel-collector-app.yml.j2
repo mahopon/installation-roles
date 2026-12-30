@@ -14,6 +14,11 @@ receivers:
             - targets: ['127.0.0.1:9100']
               labels:
                 instance: {{ inventory_hostname | to_json }}
+{% if otel_collector_app_targets %}
+        - job_name: applications
+          static_configs:
+            - targets: {{ otel_collector_app_targets | to_json }}
+{% endif %}
 
 processors:
   batch:

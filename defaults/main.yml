@@ -10,6 +10,7 @@ prometheus_binary_url: "https://github.com/prometheus/prometheus/releases/downlo
 
 install_otel_collector: false
 otel_collector_app: false
+otel_collector_app_targets: [] # Additional Prometheus scrape targets in host:port format.
 #otel_collector_gateway_url
 otel_collector_version: "0.167.0"
 otel_collector_arch: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64'}[ansible_facts['architecture']] }}"
