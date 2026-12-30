@@ -1,0 +1,13 @@
+groups:
+  - name: system_metrics
+    interval: 15s
+    rules:
+      - record: instance:node_memory_usage:percent
+        expr: |
+          (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100
+
+      - record: instance:node_cpu_usage:percent
+        expr: |
+          100 * (1 - avg by (instance) (
+            rate(node_cpu_seconds_total{mode="idle"}[1m])
+          ))

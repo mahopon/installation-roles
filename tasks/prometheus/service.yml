@@ -1,4 +1,14 @@
 ---
+- name: Install Prometheus recording rules
+  ansible.builtin.copy:
+    src: prometheus/rules.yml
+    dest: /etc/prometheus/rules.yml
+    owner: root
+    group: prometheus
+    mode: '0640'
+    validate: /usr/local/bin/promtool check rules %s
+  notify: Restart Prometheus
+
 - name: Install Prometheus configuration
   ansible.builtin.template:
     src: prometheus.yml.j2
