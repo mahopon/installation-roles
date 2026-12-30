@@ -7,6 +7,7 @@
     path: "{{ default_location }}"
     state: directory
     mode: '0700'
+  when: not (modify_config | bool)
 
 - name: Include prometheus
   ansible.builtin.include_tasks:

@@ -1,5 +1,6 @@
 ---
-- name: Include tasks
+- name: Set up Prometheus
+  when: not (modify_config | bool)
   block:
     - name: Include service user
       ansible.builtin.include_tasks:
@@ -10,6 +11,7 @@
     - name: Include install
       ansible.builtin.include_tasks:
         file: ./install.yml
-    - name: Include service
-      ansible.builtin.include_tasks:
-        file: ./service.yml
+
+- name: Include service
+  ansible.builtin.include_tasks:
+    file: ./service.yml
