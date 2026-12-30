@@ -6,3 +6,10 @@ default_location: ~/tmp
 
 install_prometheus: false
 prometheus_binary_url: "https://github.com/prometheus/prometheus/releases/download/v3.13.7/prometheus-3.13.7.linux-amd64.tar.gz"
+
+install_otel_collector: false
+otel_colletor_app: false
+otel_collector_version: "0.167.0"
+otel_collector_arch: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64'}[ansible_facts['architecture']] }}"
+otel_collector_binary_url: "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v{{ otel_collector_version }}/otelcol_{{ otel_collector_version }}_linux_{{ otel_collector_arch }}.tar.gz"
+otel_collector_config_src: otel-collector/config.yml

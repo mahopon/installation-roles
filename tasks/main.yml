@@ -12,3 +12,8 @@
   ansible.builtin.include_tasks:
     file: ./prometheus/main.yml
   when: install_prometheus
+
+- name: Include OpenTelemetry Collector
+  ansible.builtin.include_tasks:
+    file: ./otel-collector/main.yml
+  when: install_otel_collector

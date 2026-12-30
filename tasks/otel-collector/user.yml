@@ -1,0 +1,14 @@
+---
+- name: Create OpenTelemetry Collector group
+  ansible.builtin.group:
+    name: otel-collector
+    system: true
+
+- name: Create OpenTelemetry Collector user
+  ansible.builtin.user:
+    name: otel-collector
+    group: otel-collector
+    system: true
+    shell: /usr/sbin/nologin
+    password_lock: true
+    create_home: false

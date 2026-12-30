@@ -1,0 +1,38 @@
+---
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 127.0.0.1:4317
+      http:
+        endpoint: 127.0.0.1:4318
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: node-exporter
+          static_configs:
+            - targets: ['127.0.0.1:9100']
+              labels:
+                instance: {{ inventory_hostname | to_json }}
+
+processors:
+  batch:
+
+exporters:
+  otlp_http:
+    endpoint: {{ otel_collector_gateway_url | mandatory | to_json }}
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp_http]
+    metrics:
+      receivers: [otlp, prometheus]
+      processors: [batch]
+      exporters: [otlp_http]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp_http]

@@ -1,3 +1,7 @@
 #SPDX-License-Identifier: MIT-0
 ---
-# handlers file for .
+- name: Restart OpenTelemetry Collector
+  ansible.builtin.systemd_service:
+    name: otel-collector
+    state: restarted
+    daemon_reload: true

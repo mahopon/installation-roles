@@ -3,7 +3,7 @@
   changed_when: false
   ansible.builtin.copy:
     remote_src: false
-    src: "files/prometheus.service"
+    src: "files/prometheus/prometheus.service"
     dest: "/etc/systemd/system/prometheus.service"
     owner: "root"
     group: "root"

@@ -1,0 +1,16 @@
+---
+- name: Include OpenTelemetry Collector service user
+  ansible.builtin.include_tasks:
+    file: ./user.yml
+
+- name: Include OpenTelemetry Collector directories
+  ansible.builtin.include_tasks:
+    file: ./folders.yml
+
+- name: Include OpenTelemetry Collector installation
+  ansible.builtin.include_tasks:
+    file: ./install.yml
+
+- name: Include OpenTelemetry Collector service
+  ansible.builtin.include_tasks:
+    file: ./service.yml

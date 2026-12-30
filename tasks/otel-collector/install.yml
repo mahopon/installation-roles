@@ -1,0 +1,28 @@
+---
+- name: Download OpenTelemetry Collector
+  ansible.builtin.get_url:
+    url: "{{ otel_collector_binary_url }}"
+    dest: "{{ default_location }}/otel-collector/{{ otel_collector_binary_url | urlsplit('path') | basename }}"
+    mode: '0600'
+  register: otel_collector_archive
+  when: not ansible_check_mode
+
+- name: Extract OpenTelemetry Collector binary
+  ansible.builtin.unarchive:
+    src: "{{ otel_collector_archive.dest }}"
+    dest: "{{ default_location }}/otel-collector"
+    remote_src: true
+    include:
+      - otelcol
+  when: not ansible_check_mode
+
+- name: Install OpenTelemetry Collector binary
+  ansible.builtin.copy:
+    src: "{{ default_location }}/otel-collector/otelcol"
+    dest: /usr/local/bin/otelcol
+    remote_src: true
+    owner: root
+    group: root
+    mode: '0755'
+  notify: Restart OpenTelemetry Collector
+  when: not ansible_check_mode

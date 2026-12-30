@@ -1,0 +1,38 @@
+---
+- name: Install OpenTelemetry Collector configuration
+  ansible.builtin.copy:
+    src: "{{ otel_collector_config_src }}"
+    dest: /etc/otel-collector/config.yml
+    owner: root
+    group: otel-collector
+    mode: '0640'
+    validate: /usr/local/bin/otelcol validate --config=%s
+  notify: Restart OpenTelemetry Collector
+  when: not otel_colletor_app | bool
+
+- name: Install OpenTelemetry application Collector configuration
+  ansible.builtin.template:
+    src: otel-collector-app.yml.j2
+    dest: /etc/otel-collector/config.yml
+    owner: root
+    group: otel-collector
+    mode: '0640'
+    validate: /usr/local/bin/otelcol validate --config=%s
+  notify: Restart OpenTelemetry Collector
+  when: otel_colletor_app | bool
+
+- name: Install OpenTelemetry Collector systemd unit
+  ansible.builtin.copy:
+    src: otel-collector/otel-collector.service
+    dest: /etc/systemd/system/otel-collector.service
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart OpenTelemetry Collector
+
+- name: Enable and start OpenTelemetry Collector
+  ansible.builtin.systemd_service:
+    name: otel-collector
+    enabled: true
+    state: started
+    daemon_reload: true

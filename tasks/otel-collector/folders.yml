@@ -1,0 +1,14 @@
+---
+- name: Create OpenTelemetry Collector extraction directory
+  ansible.builtin.file:
+    path: "{{ default_location }}/otel-collector"
+    state: directory
+    mode: '0700'
+
+- name: Create OpenTelemetry Collector configuration directory
+  ansible.builtin.file:
+    path: /etc/otel-collector
+    state: directory
+    owner: root
+    group: otel-collector
+    mode: '0750'
