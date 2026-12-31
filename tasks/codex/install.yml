@@ -1,0 +1,56 @@
+---
+- name: Check for the Codex CLI as the Hermes user
+  become: true
+  become_user: hermes
+  ansible.builtin.stat:
+    path: "{{ codex_install_dir }}/codex"
+    follow: true
+    get_checksum: false
+    get_mime: false
+  register: codex_install_status
+
+- name: Install Codex from a temporary download
+  when: not (codex_install_status.stat.isreg | default(false) and codex_install_status.stat.executable | default(false))
+  block:
+    - name: Create temporary Codex installer directory
+      ansible.builtin.tempfile:
+        path: /tmp
+        state: directory
+        prefix: codex-install-
+      register: codex_installer_tmp
+
+    - name: Allow the Hermes group to traverse the installer directory
+      ansible.builtin.file:
+        path: "{{ codex_installer_tmp.path }}"
+        state: directory
+        owner: root
+        group: hermes
+        mode: '0710'
+
+    - name: Download Codex installer
+      ansible.builtin.get_url:
+        url: "{{ codex_installer_url }}"
+        dest: "{{ codex_installer_tmp.path }}/install.sh"
+        owner: root
+        group: hermes
+        mode: '0640'
+
+    - name: Run Codex installer as the Hermes user
+      become: true
+      become_user: hermes
+      environment:
+        HOME: "{{ hermes_service_home }}"
+        CODEX_HOME: "{{ hermes_service_home }}/.codex"
+        CODEX_INSTALL_DIR: "{{ codex_install_dir }}"
+        CODEX_NON_INTERACTIVE: '1'
+      ansible.builtin.command:
+        argv:
+          - /bin/sh
+          - "{{ codex_installer_tmp.path }}/install.sh"
+        chdir: "{{ hermes_service_home }}"
+  always:
+    - name: Remove temporary Codex installer directory
+      ansible.builtin.file:
+        path: "{{ codex_installer_tmp.path }}"
+        state: absent
+      when: codex_installer_tmp.path is defined

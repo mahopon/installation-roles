@@ -1,0 +1,53 @@
+---
+- name: Check whether Hermes has completed installation
+  ansible.builtin.stat:
+    path: "{{ hermes_install_marker }}"
+  register: hermes_install_status
+
+- name: Install Hermes from a temporary download
+  when: not hermes_install_status.stat.exists
+  block:
+    - name: Create temporary Hermes installer directory
+      ansible.builtin.tempfile:
+        path: /tmp
+        state: directory
+        prefix: hermes-install-
+      register: hermes_installer_tmp
+
+    - name: Allow the Hermes group to traverse the installer directory
+      ansible.builtin.file:
+        path: "{{ hermes_installer_tmp.path }}"
+        state: directory
+        owner: root
+        group: hermes
+        mode: '0710'
+
+    - name: Download Hermes installer
+      ansible.builtin.get_url:
+        url: "{{ hermes_installer_url }}"
+        dest: "{{ hermes_installer_tmp.path }}/install.sh"
+        owner: root
+        group: hermes
+        mode: '0640'
+
+    - name: Run Hermes installer as the service user
+      become: true
+      become_user: hermes
+      environment:
+        HOME: "{{ hermes_service_home }}"
+        HERMES_HOME: "{{ hermes_service_home }}/.hermes"
+      ansible.builtin.command:
+        argv:
+          - /bin/bash
+          - "{{ hermes_installer_tmp.path }}/install.sh"
+          - --non-interactive
+          - --dir
+          - "{{ hermes_service_home }}/.hermes/hermes-agent"
+        chdir: "{{ hermes_service_home }}"
+        creates: "{{ hermes_install_marker }}"
+  always:
+    - name: Remove temporary Hermes installer directory
+      ansible.builtin.file:
+        path: "{{ hermes_installer_tmp.path }}"
+        state: absent
+      when: hermes_installer_tmp.path is defined

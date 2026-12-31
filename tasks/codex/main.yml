@@ -1,0 +1,7 @@
+---
+- name: Include Codex installation
+  ansible.builtin.include_tasks:
+    file: ./install.yml
+  when:
+    - not (modify_config | bool)
+    - not ansible_check_mode

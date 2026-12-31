@@ -23,3 +23,20 @@
   ansible.builtin.include_tasks:
     file: ./node-exporter/main.yml
   when: install_node_exporter | bool
+
+- name: Include Hermes service account
+  ansible.builtin.include_tasks:
+    file: ./hermes/user.yml
+  when:
+    - not (modify_config | bool)
+    - (install_hermes | bool) or (install_codex | bool)
+
+- name: Include Hermes
+  ansible.builtin.include_tasks:
+    file: ./hermes/main.yml
+  when: install_hermes | bool
+
+- name: Include Codex
+  ansible.builtin.include_tasks:
+    file: ./codex/main.yml
+  when: install_codex | bool
