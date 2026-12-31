@@ -6,7 +6,14 @@
 
 - name: Install Hermes from a temporary download
   when: not hermes_install_status.stat.exists
+  vars:
+    hermes_installer_sudoers_path: "/etc/sudoers.d/{{ hermes_installer_tmp.path | basename }}"
   block:
+    - name: Install sudo for the Hermes bootstrap
+      ansible.builtin.package:
+        name: sudo
+        state: present
+
     - name: Create temporary Hermes installer directory
       ansible.builtin.tempfile:
         path: /tmp
@@ -30,6 +37,17 @@
         group: hermes
         mode: '0640'
 
+    - name: Grant Hermes temporary passwordless sudo for installation
+      ansible.builtin.copy:
+        dest: "{{ hermes_installer_sudoers_path }}"
+        owner: root
+        group: root
+        mode: '0440'
+        validate: /usr/sbin/visudo -cf %s
+        content: >
+          hermes ALL=(root) NOTAFTER={{ '%Y%m%d%H%M%SZ' | strftime((now().timestamp() | int) + 7200, utc=true) }}
+          NOPASSWD: ALL
+
     - name: Run Hermes installer as the service user
       become: true
       become_user: root
@@ -49,6 +67,12 @@
         chdir: "{{ hermes_service_home }}"
         creates: "{{ hermes_install_marker }}"
   always:
+    - name: Revoke temporary Hermes sudo access
+      ansible.builtin.file:
+        path: "{{ hermes_installer_sudoers_path }}"
+        state: absent
+      when: hermes_installer_tmp.path is defined
+
     - name: Remove temporary Hermes installer directory
       ansible.builtin.file:
         path: "{{ hermes_installer_tmp.path }}"
