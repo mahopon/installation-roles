@@ -1,7 +1,13 @@
 ---
-- name: Include Hermes installation
-  ansible.builtin.include_tasks:
-    file: ./install.yml
-  when:
-    - not (modify_config | bool)
-    - not ansible_check_mode
+- name: Set up Hermes
+  when: not (modify_config | bool)
+  block:
+    - name: Install Git for Hermes
+      ansible.builtin.package:
+        name: git
+        state: present
+
+    - name: Include Hermes installation
+      ansible.builtin.include_tasks:
+        file: ./install.yml
+      when: not ansible_check_mode
