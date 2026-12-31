@@ -6,6 +6,10 @@
       ansible.builtin.package:
         name: git
         state: present
+    - name: Install curl for Hermes
+      ansible.builtin.package:
+        name: curl
+        state: present
 
     - name: Include Hermes installation
       ansible.builtin.include_tasks:
