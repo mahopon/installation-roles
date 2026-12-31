@@ -9,7 +9,7 @@ scrape_configs:
   - job_name: "prometheus"
     static_configs:
       - targets:
-          - "127.0.0.1:9100"
+          #- "127.0.0.1:9100"
           - {{ (gateway_address ~ ':8889') | to_json }}
 
 rule_files:
