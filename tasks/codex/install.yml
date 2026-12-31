@@ -1,16 +1,25 @@
 ---
 - name: Check for the Codex CLI as the Hermes user
+  # Keep Ansible's module files under the connecting user and root.
   become: true
-  become_user: hermes
-  ansible.builtin.stat:
-    path: "{{ codex_install_dir }}/codex"
-    follow: true
-    get_checksum: false
-    get_mime: false
+  become_user: root
+  ansible.builtin.command:
+    argv:
+      - runuser
+      - -u
+      - hermes
+      - --
+      - /bin/sh
+      - -c
+      - '[ -f "$1" ] && [ -x "$1" ] || exit 10'
+      - codex-check
+      - "{{ codex_install_dir }}/codex"
   register: codex_install_status
+  changed_when: false
+  failed_when: codex_install_status.rc not in [0, 10]
 
 - name: Install Codex from a temporary download
-  when: not (codex_install_status.stat.isreg | default(false) and codex_install_status.stat.executable | default(false))
+  when: codex_install_status.rc == 10
   block:
     - name: Create temporary Codex installer directory
       ansible.builtin.tempfile:
@@ -37,14 +46,17 @@
 
     - name: Run Codex installer as the Hermes user
       become: true
-      become_user: hermes
+      become_user: root
       environment:
-        HOME: "{{ hermes_service_home }}"
         CODEX_HOME: "{{ hermes_service_home }}/.codex"
         CODEX_INSTALL_DIR: "{{ codex_install_dir }}"
         CODEX_NON_INTERACTIVE: '1'
       ansible.builtin.command:
         argv:
+          - runuser
+          - -u
+          - hermes
+          - --
           - /bin/sh
           - "{{ codex_installer_tmp.path }}/install.sh"
         chdir: "{{ hermes_service_home }}"

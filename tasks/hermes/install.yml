@@ -32,12 +32,15 @@
 
     - name: Run Hermes installer as the service user
       become: true
-      become_user: hermes
+      become_user: root
       environment:
-        HOME: "{{ hermes_service_home }}"
         HERMES_HOME: "{{ hermes_service_home }}/.hermes"
       ansible.builtin.command:
         argv:
+          - runuser
+          - -u
+          - hermes
+          - --
           - /bin/bash
           - "{{ hermes_installer_tmp.path }}/install.sh"
           - --non-interactive
