@@ -8,6 +8,6 @@ groups:
 
       - record: instance:node_cpu_usage:percent
         expr: |
-          100 * (1 - avg by (instance) (
+          clamp_min(100 * (1 - avg by (instance) (
             rate(node_cpu_seconds_total{mode="idle"}[1m])
-          ))
+          )), 0)
