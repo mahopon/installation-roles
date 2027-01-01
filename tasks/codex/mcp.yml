@@ -1,0 +1,22 @@
+---
+- name: Ensure Codex config directory exists
+  ansible.builtin.file:
+    path: "{{ codex_home }}"
+    state: directory
+    mode: "0700"
+    owner: "{{ codex_user }}"
+    group: "{{ codex_group }}"
+
+- name: Configure Codex MCP servers
+  community.general.ini_file:
+    path: "{{ codex_home }}/config.toml"
+    section: "mcp_servers.{{ item.0.name }}"
+    option: "{{ item.1.option }}"
+    value: "{{ item.1.value }}"
+    state: present
+    mode: "0600"
+    owner: "{{ codex_user }}"
+    group: "{{ codex_group }}"
+  loop: "{{ codex_mcp_servers | subelements('options') }}"
+  loop_control:
+    label: "{{ item.0.name }}.{{ item.1.option }}"

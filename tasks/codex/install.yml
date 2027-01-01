@@ -48,7 +48,7 @@
       become: true
       become_user: root
       environment:
-        CODEX_HOME: "{{ hermes_service_home }}/.codex"
+        CODEX_HOME: "{{ codex_home }}"
         CODEX_INSTALL_DIR: "{{ codex_install_dir }}"
         CODEX_NON_INTERACTIVE: '1'
       ansible.builtin.command:

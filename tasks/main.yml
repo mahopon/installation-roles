@@ -24,6 +24,13 @@
     file: ./node-exporter/main.yml
   when: install_node_exporter | bool
 
+- name: Include coding tools
+  ansible.builtin.include_tasks:
+    file: ./coding/main.yml
+  when:
+    - install_coding | bool
+    - not (modify_config | bool)
+
 - name: Include Hermes service account
   ansible.builtin.include_tasks:
     file: ./hermes/user.yml

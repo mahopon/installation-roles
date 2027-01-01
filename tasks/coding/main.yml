@@ -1,0 +1,21 @@
+---
+- name: Install Go and Node.js
+  ansible.builtin.package:
+    name:
+      - golang
+      - nodejs
+    state: present
+
+- name: Install standalone pnpm
+  ansible.builtin.get_url:
+    url: "https://github.com/pnpm/pnpm/releases/download/v10.28.0/pnpm-linuxstatic-{{ pnpm_arch }}"
+    dest: /usr/local/bin/pnpm
+    checksum: "sha256:{{ pnpm_checksums[pnpm_arch] }}"
+    owner: root
+    group: root
+    mode: "0755"
+  vars:
+    pnpm_arch: "{{ {'x86_64': 'x64', 'aarch64': 'arm64'}[ansible_facts['architecture']] }}"
+    pnpm_checksums:
+      x64: 9fe0b134fb7447dc4682691a75811d3f3dac453958bc87fe8cdd0311073a15cf
+      arm64: 42826e1a5d848e2e0b4812b687371019df7e98ded51d049071ff41edeaaeea7e

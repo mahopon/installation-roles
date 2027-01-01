@@ -22,9 +22,22 @@ node_exporter_version: "1.13.1"
 node_exporter_arch: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64'}[ansible_facts['architecture']] }}"
 node_exporter_binary_url: "https://github.com/prometheus/node_exporter/releases/download/v{{ node_exporter_version }}/node_exporter-{{ node_exporter_version }}.linux-{{ node_exporter_arch }}.tar.gz"
 
+install_coding: false
+
 install_hermes: false
 hermes_service_home: /var/lib/hermes
 hermes_installer_url: https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh
 
 install_codex: false
 codex_installer_url: https://chatgpt.com/codex/install.sh
+codex_home: "{{ hermes_service_home }}/.codex"
+codex_user: hermes
+codex_group: hermes
+codex_mcp_servers:
+  - name: drawio
+    # Values below use single-line TOML syntax.
+    options:
+      - option: command
+        value: '"pnpm"'
+      - option: args
+        value: '["--silent", "dlx", "@drawio/mcp"]'
