@@ -13,6 +13,23 @@ Role Variables
 
 A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
 
+### Codex skills
+
+Put shared skills in the role's `files/codex/skills/` directory, with one
+folder per skill, such as `files/codex/skills/review/SKILL.md`. Set
+`configure_codex_skills: true` in the inventory group for your Codex instances.
+The flag defaults to `false` and works independently of `install_codex`,
+including when `modify_config: true`.
+
+The role mirrors the source directory to `codex_skills_dir`, which defaults to
+`{{ hermes_service_home }}/.agents/skills`. The source is authoritative. Files
+added directly to the destination are removed unless they also exist in the
+source. The role sets ownership to `codex_user` and `codex_group`.
+
+Syncing requires the `ansible.posix` collection on the controller and `rsync`
+on the controller and managed hosts. When syncing over SSH with privilege
+escalation, rsync requires passwordless sudo on the managed hosts.
+
 Dependencies
 ------------
 

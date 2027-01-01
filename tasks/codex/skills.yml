@@ -1,0 +1,29 @@
+---
+- name: Ensure the parent of the Codex skills directory exists
+  ansible.builtin.file:
+    path: "{{ codex_skills_dir | dirname }}"
+    state: directory
+    mode: "0700"
+    owner: "{{ codex_user }}"
+    group: "{{ codex_group }}"
+  register: codex_skills_parent
+
+- name: Mirror shared Codex skills from the role
+  ansible.posix.synchronize:
+    src: "{{ role_path }}/files/codex/skills/"
+    dest: "{{ codex_skills_dir }}"
+    checksum: true
+    delete: true
+    owner: false
+    group: false
+    verify_host: true
+  when: not ansible_check_mode or not codex_skills_parent.changed
+
+- name: Set ownership of the shared Codex skills
+  ansible.builtin.file:
+    path: "{{ codex_skills_dir }}"
+    state: directory
+    recurse: true
+    follow: false
+    owner: "{{ codex_user }}"
+    group: "{{ codex_group }}"
