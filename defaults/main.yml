@@ -33,6 +33,7 @@ codex_installer_url: https://chatgpt.com/codex/install.sh
 codex_home: "{{ hermes_service_home }}/.codex"
 codex_user: hermes
 codex_group: hermes
+configure_codex_mcp: false
 codex_mcp_servers:
   - name: drawio
     # Values below use single-line TOML syntax.

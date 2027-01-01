@@ -36,7 +36,9 @@
     file: ./hermes/user.yml
   when:
     - not (modify_config | bool)
-    - (install_hermes | bool) or (install_codex | bool)
+    - >-
+      (install_hermes | bool) or (install_codex | bool) or
+      ((configure_codex_mcp | bool) and (codex_mcp_servers | length > 0))
 
 - name: Include Hermes
   ansible.builtin.include_tasks:
@@ -47,3 +49,10 @@
   ansible.builtin.include_tasks:
     file: ./codex/main.yml
   when: install_codex | bool
+
+- name: Include Codex MCP configuration
+  ansible.builtin.include_tasks:
+    file: ./codex/mcp.yml
+  when:
+    - configure_codex_mcp | bool
+    - codex_mcp_servers | length > 0

@@ -5,8 +5,3 @@
   when:
     - not (modify_config | bool)
     - not ansible_check_mode
-
-- name: Include Codex MCP configuration
-  ansible.builtin.include_tasks:
-    file: ./mcp.yml
-  when: codex_mcp_servers | length > 0
