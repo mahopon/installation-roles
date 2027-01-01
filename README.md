@@ -26,9 +26,10 @@ The role mirrors the source directory to `codex_skills_dir`, which defaults to
 added directly to the destination are removed unless they also exist in the
 source. The role sets ownership to `codex_user` and `codex_group`.
 
-Syncing requires the `ansible.posix` collection on the controller and `rsync`
-on the controller and managed hosts. When syncing over SSH with privilege
-escalation, rsync requires passwordless sudo on the managed hosts.
+The role installs `rsync` on managed hosts when skills syncing is enabled.
+The controller needs `rsync` and the `ansible.posix` collection. When syncing
+over SSH with privilege escalation, rsync requires passwordless sudo on the
+managed hosts.
 
 Dependencies
 ------------

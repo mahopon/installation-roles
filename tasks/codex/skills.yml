@@ -1,4 +1,10 @@
 ---
+- name: Ensure rsync is installed for Codex skills
+  ansible.builtin.package:
+    name: rsync
+    state: present
+  register: codex_skills_rsync
+
 - name: Ensure the parent of the Codex skills directory exists
   ansible.builtin.file:
     path: "{{ codex_skills_dir | dirname }}"
@@ -17,7 +23,9 @@
     owner: false
     group: false
     verify_host: true
-  when: not ansible_check_mode or not codex_skills_parent.changed
+  when: >-
+    not ansible_check_mode or
+    not (codex_skills_rsync.changed or codex_skills_parent.changed)
 
 - name: Set ownership of the shared Codex skills
   ansible.builtin.file:
