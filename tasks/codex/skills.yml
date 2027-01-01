@@ -1,5 +1,27 @@
 ---
-- name: Ensure rsync is installed for Codex skills
+- name: Check for rsync on the Ansible controller
+  ansible.builtin.command:
+    argv:
+      - "{{ ansible_rsync_path | default('rsync', true) }}"
+      - --version
+  delegate_to: localhost
+  become: false
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  run_once: true
+  register: codex_skills_controller_rsync
+
+- name: Install rsync on the Ansible controller
+  ansible.builtin.package:
+    name: rsync
+    state: present
+  delegate_to: localhost
+  become: true
+  run_once: true
+  when: codex_skills_controller_rsync.rc != 0
+
+- name: Ensure rsync is installed on the managed host
   ansible.builtin.package:
     name: rsync
     state: present
@@ -25,7 +47,8 @@
     verify_host: true
   when: >-
     not ansible_check_mode or
-    not (codex_skills_rsync.changed or codex_skills_parent.changed)
+    (codex_skills_controller_rsync.rc == 0 and
+    not (codex_skills_rsync.changed or codex_skills_parent.changed))
 
 - name: Set ownership of the shared Codex skills
   ansible.builtin.file:

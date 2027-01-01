@@ -27,9 +27,10 @@ added directly to the destination are removed unless they also exist in the
 source. The role sets ownership to `codex_user` and `codex_group`.
 
 The role installs `rsync` on managed hosts when skills syncing is enabled.
-The controller needs `rsync` and the `ansible.posix` collection. When syncing
-over SSH with privilege escalation, rsync requires passwordless sudo on the
-managed hosts.
+It also installs `rsync` on the Ansible controller if it is missing, using
+privilege escalation. The controller needs the `ansible.posix` collection.
+When syncing over SSH with privilege escalation, rsync requires passwordless
+sudo on the managed hosts.
 
 Dependencies
 ------------
