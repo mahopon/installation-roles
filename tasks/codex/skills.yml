@@ -12,12 +12,9 @@
   run_once: true
   register: codex_skills_controller_rsync
 
-- name: Install rsync on the Ansible controller
-  ansible.builtin.package:
-    name: rsync
-    state: present
-  delegate_to: localhost
-  become: true
+- name: Stop if rsync is unavailable on the Ansible controller
+  ansible.builtin.fail:
+    msg: Install rsync on the Ansible controller and rerun the playbook.
   run_once: true
   when: codex_skills_controller_rsync.rc != 0
 
@@ -47,8 +44,7 @@
     verify_host: true
   when: >-
     not ansible_check_mode or
-    (codex_skills_controller_rsync.rc == 0 and
-    not (codex_skills_rsync.changed or codex_skills_parent.changed))
+    not (codex_skills_rsync.changed or codex_skills_parent.changed)
 
 - name: Set ownership of the shared Codex skills
   ansible.builtin.file:

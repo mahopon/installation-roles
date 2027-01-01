@@ -26,14 +26,12 @@ The role mirrors the source directory to `codex_skills_dir`, which defaults to
 added directly to the destination are removed unless they also exist in the
 source. The role sets ownership to `codex_user` and `codex_group`.
 
-Before running the playbook, verify that `rsync --version` works on the Ansible
-controller. If the account running Ansible cannot use sudo on the controller,
-have an administrator install `rsync` there beforehand. The controller also
-needs the `ansible.posix` collection.
+Install `rsync` and the `ansible.posix` collection on the controller before
+running the playbook. The skills task stops with an install message if it
+cannot run `rsync --version` on the controller.
 
-The role installs `rsync` on managed hosts and attempts to install it on the
-controller if it is missing. When syncing over SSH with privilege escalation,
-rsync requires passwordless sudo on the managed hosts.
+The role installs `rsync` on managed hosts. When syncing over SSH with
+privilege escalation, rsync requires passwordless sudo on the managed hosts.
 
 Dependencies
 ------------
